@@ -25,7 +25,7 @@ export function Navigation() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex items-center justify-between h-[72px]">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 flex items-center justify-between h-[72px]">
         <button
           onClick={() => scrollTo("hero")}
           className="font-serif text-2xl tracking-tight text-cream hover:text-gold transition-colors"
@@ -33,31 +33,35 @@ export function Navigation() {
           mully
         </button>
 
-        {/* Desktop links */}
+        {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
-          {[
-            ["The Experience", "experience"],
-            ["What\u2019s Inside", "inside"],
-            ["How It Works", "process"],
-            ["Packages", "packages"],
-          ].map(([label, id]) => (
-            <button
-              key={id}
-              onClick={() => scrollTo(id)}
-              className="text-[13px] uppercase tracking-[0.15em] text-muted hover:text-cream transition-colors"
-            >
-              {label}
-            </button>
-          ))}
+          <button
+            onClick={() => scrollTo("how-it-works")}
+            className="text-[13px] uppercase tracking-[0.12em] text-muted hover:text-cream transition-colors"
+          >
+            How It Works
+          </button>
+          <button
+            onClick={() => scrollTo("the-box")}
+            className="text-[13px] uppercase tracking-[0.12em] text-muted hover:text-cream transition-colors"
+          >
+            The Box
+          </button>
+          <button
+            onClick={() => scrollTo("packages")}
+            className="text-[13px] uppercase tracking-[0.12em] text-muted hover:text-cream transition-colors"
+          >
+            Packages
+          </button>
           <button
             onClick={() => scrollTo("contact")}
-            className="btn-primary text-[12px] py-2.5 px-5"
+            className="btn-primary text-[11px] py-2.5 px-5"
           >
-            <span>Plan Your Event</span>
+            <span>Get Started</span>
           </button>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="md:hidden flex flex-col gap-1.5 p-2"
@@ -84,29 +88,28 @@ export function Navigation() {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ${
-          menuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
+          menuOpen ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-background/95 backdrop-blur-md border-t border-border px-6 py-6 flex flex-col gap-4">
+        <div className="bg-background/95 backdrop-blur-md border-t border-border px-6 py-5 flex flex-col gap-3">
           {[
-            ["The Experience", "experience"],
-            ["What\u2019s Inside", "inside"],
-            ["How It Works", "process"],
+            ["How It Works", "how-it-works"],
+            ["The Box", "the-box"],
             ["Packages", "packages"],
           ].map(([label, id]) => (
             <button
               key={id}
               onClick={() => scrollTo(id)}
-              className="text-left text-[13px] uppercase tracking-[0.15em] text-muted hover:text-cream transition-colors py-2"
+              className="text-left text-[13px] uppercase tracking-[0.12em] text-muted hover:text-cream transition-colors py-2"
             >
               {label}
             </button>
           ))}
           <button
             onClick={() => scrollTo("contact")}
-            className="btn-primary text-[12px] py-2.5 px-5 mt-2 w-fit"
+            className="btn-primary text-[11px] py-2.5 px-5 mt-2 w-fit"
           >
-            <span>Plan Your Event</span>
+            <span>Get Started</span>
           </button>
         </div>
       </div>

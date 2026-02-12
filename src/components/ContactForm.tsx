@@ -7,16 +7,13 @@ export function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    company: "",
     eventType: "",
     guestCount: "",
-    eventDate: "",
     message: "",
   });
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    // In production, this would send to an API
     console.log("Form submitted:", formData);
     setSubmitted(true);
   };
@@ -31,11 +28,11 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="text-center py-16 animate-fade-in-up">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/30 mb-6">
+      <div className="text-center py-12 animate-fade-in-up">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-gold/30 mb-5">
           <svg
-            width="32"
-            height="32"
+            width="28"
+            height="28"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -45,23 +42,22 @@ export function ContactForm() {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="font-serif text-3xl md:text-4xl text-cream mb-4">
+        <h3 className="font-serif text-2xl md:text-3xl text-cream mb-3">
           We&apos;ll be in touch
         </h3>
-        <p className="text-muted text-lg max-w-md mx-auto leading-relaxed">
-          Our team is crafting personalized options for your event. Expect to
-          hear from us within 24 hours.
+        <p className="text-muted text-base max-w-sm mx-auto leading-relaxed">
+          Expect personalized options for your event within 24 hours.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
-            Your Name *
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+            Name *
           </label>
           <input
             type="text"
@@ -74,8 +70,8 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
-            Email Address *
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+            Email *
           </label>
           <input
             type="email"
@@ -89,22 +85,9 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
-            Company / Organization
-          </label>
-          <input
-            type="text"
-            name="company"
-            value={formData.company}
-            onChange={handleChange}
-            placeholder="Acme Corp"
-            className="form-input"
-          />
-        </div>
-        <div>
-          <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
             Event Type *
           </label>
           <select
@@ -118,7 +101,7 @@ export function ContactForm() {
             }}
           >
             <option value="" disabled>
-              Select event type
+              Select type
             </option>
             <option value="corporate">Corporate Outing</option>
             <option value="charity">Charity Tournament</option>
@@ -129,12 +112,9 @@ export function ContactForm() {
             <option value="other">Other</option>
           </select>
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
-            Estimated Guest Count *
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+            Guest Count *
           </label>
           <input
             type="number"
@@ -147,41 +127,31 @@ export function ContactForm() {
             className="form-input"
           />
         </div>
-        <div>
-          <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
-            Event Date
-          </label>
-          <input
-            type="date"
-            name="eventDate"
-            value={formData.eventDate}
-            onChange={handleChange}
-            className="form-input"
-          />
-        </div>
       </div>
 
       <div>
-        <label className="block text-[11px] uppercase tracking-[0.15em] text-muted mb-2">
-          Tell us about your event
+        <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+          Anything else?{" "}
+          <span className="normal-case tracking-normal text-muted/60">
+            (optional)
+          </span>
         </label>
         <textarea
           name="message"
-          rows={4}
+          rows={3}
           value={formData.message}
           onChange={handleChange}
-          placeholder="Any special requests, themes, branding requirements, or details that would help us curate the perfect box..."
+          placeholder="Branding details, special requests, timeline..."
           className="form-input resize-none"
         />
       </div>
 
-      <div className="pt-2">
-        <button type="submit" className="btn-primary w-full md:w-auto">
-          <span>Get Your Personalized Options</span>
+      <div className="pt-1">
+        <button type="submit" className="btn-filled w-full sm:w-auto">
+          Get My Custom Options
         </button>
-        <p className="text-muted text-xs mt-3">
-          We&apos;ll respond within 24 hours with custom package options
-          tailored to your event.
+        <p className="text-muted/60 text-[12px] mt-3">
+          No commitment. We&apos;ll respond within 24 hours.
         </p>
       </div>
     </form>
