@@ -4,6 +4,29 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { ContactForm } from "@/components/ContactForm";
 import { StickyBar } from "@/components/StickyBar";
 
+/* ── Shopify CDN images ── */
+const IMG = {
+  hero: "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_12_2026_08_53_22_AM.png?v=1771257707",
+  boxContents:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/2fccfbdb-2404-4526-ace9-9a0f1313d3b3.png?v=1771257707",
+  grid1:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_56_34_PM.png?v=1771257707",
+  grid2:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_40_21_PM.png?v=1771257707",
+  grid3:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_01_46_56_PM.png?v=1771257707",
+  grid4:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_14_47_PM.png?v=1771257707",
+  unboxing:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_04_48_19_PM.png?v=1771257707",
+  founder:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_11_2026_11_59_56_AM.png?v=1771257707",
+  lifestyle1:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_35_39_PM.png?v=1771257707",
+  lifestyle2:
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_49_24_PM.png?v=1771257707",
+};
+
 export default function Home() {
   return (
     <>
@@ -64,7 +87,7 @@ export default function Home() {
             >
               <div className="img-container aspect-[4/5] lg:aspect-[3/4] rounded-sm">
                 <Image
-                  src="/images/hero-lifestyle.jpg"
+                  src={IMG.hero}
                   alt="Man on a golf course holding open a custom Mully gift box"
                   width={600}
                   height={800}
@@ -99,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          HOW IT WORKS — 3 steps, moved up
+          HOW IT WORKS — 3 steps
           ═══════════════════════════════════════════ */}
       <section id="how-it-works" className="py-24 md:py-36">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10">
@@ -157,16 +180,20 @@ export default function Home() {
           THE BOX — product showcase with images
           ═══════════════════════════════════════════ */}
       <section id="the-box" className="bg-surface-raised">
-        {/* Full-width image strip */}
+        {/* 4-image grid strip */}
         <ScrollReveal>
-          <div className="img-container w-full aspect-[3/1] md:aspect-[4/1]">
-            <Image
-              src="/images/boxes-grid.jpg"
-              alt="Array of Mully gift boxes arranged in rows"
-              width={1600}
-              height={400}
-              className="w-full h-full object-cover"
-            />
+          <div className="grid grid-cols-2 md:grid-cols-4">
+            {[IMG.grid1, IMG.grid2, IMG.grid3, IMG.grid4].map((src, i) => (
+              <div key={i} className="img-container aspect-square">
+                <Image
+                  src={src}
+                  alt={`Mully gift box product shot ${i + 1}`}
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
           </div>
         </ScrollReveal>
 
@@ -177,7 +204,7 @@ export default function Home() {
             <ScrollReveal>
               <div className="img-container aspect-square rounded-sm">
                 <Image
-                  src="/images/box-contents.jpg"
+                  src={IMG.boxContents}
                   alt="Open Mully box showing custom quarter-zip, YETI tumbler, leather headcover, and braided belt"
                   width={600}
                   height={600}
@@ -214,8 +241,8 @@ export default function Home() {
                     "Custom quarter-zip or polo",
                     "YETI drinkware",
                     "Leather accessories & headcovers",
+                    "Embroidered golf towel",
                     "Premium headwear",
-                    "Gourmet on-course snacks",
                     "Event-branded packaging & welcome card",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3">
@@ -246,7 +273,7 @@ export default function Home() {
               </div>
               <div className="img-container aspect-[4/3] rounded-sm order-1 lg:order-2">
                 <Image
-                  src="/images/unboxing-top.jpg"
+                  src={IMG.unboxing}
                   alt="Top-down view of hands opening a custom branded Mully gift box"
                   width={600}
                   height={450}
@@ -257,6 +284,32 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════════
+          LIFESTYLE BREAK — 2-image visual strip
+          ═══════════════════════════════════════════ */}
+      <ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          <div className="img-container aspect-[16/9]">
+            <Image
+              src={IMG.lifestyle1}
+              alt="Mully gift box lifestyle shot"
+              width={800}
+              height={450}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="img-container aspect-[16/9]">
+            <Image
+              src={IMG.lifestyle2}
+              alt="Mully gift box on the course"
+              width={800}
+              height={450}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </ScrollReveal>
 
       {/* ═══════════════════════════════════════════
           PACKAGES — 3 tiers
@@ -282,11 +335,11 @@ export default function Home() {
                 name: "The Birdie",
                 price: "From $45",
                 unit: "per box",
-                desc: "The essentials, elevated. Premium accessories and snacks your guests will love.",
+                desc: "The essentials, elevated. Premium accessories and gear your guests will love.",
                 features: [
                   "Premium golf balls & tees",
                   "Custom ball marker",
-                  "Artisan snack selection",
+                  "Embroidered golf towel",
                   "Event-branded packaging",
                 ],
                 highlight: false,
@@ -295,11 +348,11 @@ export default function Home() {
                 name: "The Eagle",
                 price: "From $85",
                 unit: "per box",
-                desc: "Our most popular. Gear, snacks, and branded merchandise that sets the tone.",
+                desc: "Our most popular. Branded gear, drinkware, and merchandise that sets the tone.",
                 features: [
-                  "Embroidered golf towel",
+                  "Branded YETI drinkware",
                   "Branded cap or visor",
-                  "Premium beverage selection",
+                  "Embroidered golf towel",
                   "Divot tool & accessories",
                   "Everything in Birdie",
                 ],
@@ -307,9 +360,9 @@ export default function Home() {
               },
               {
                 name: "The Albatross",
-                price: "From $125",
-                unit: "per box",
-                desc: "The full experience. Custom apparel, top-shelf gear, and white-glove delivery.",
+                price: "Custom",
+                unit: "$125+ per box",
+                desc: "The full experience. Fully custom apparel, top-shelf gear, and white-glove delivery.",
                 features: [
                   "Custom quarter-zip or polo",
                   "YETI drinkware",
@@ -376,7 +429,7 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          FOUNDER — personal touch, replaces fake testimonial
+          FOUNDER — personal touch
           ═══════════════════════════════════════════ */}
       <section className="bg-surface-raised py-24 md:py-36">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10">
@@ -384,7 +437,7 @@ export default function Home() {
             <ScrollReveal>
               <div className="img-container aspect-[3/4] max-w-md mx-auto lg:mx-0 rounded-sm">
                 <Image
-                  src="/images/founder.jpg"
+                  src={IMG.founder}
                   alt="Mully founder"
                   width={450}
                   height={600}
@@ -402,8 +455,8 @@ export default function Home() {
 
               <ScrollReveal delay={1}>
                 <blockquote className="font-serif text-[clamp(22px,3vw,32px)] leading-[1.25] tracking-[-0.01em] text-cream mb-6">
-                  &ldquo;I&apos;ve played in dozens of outings where the gift bag
-                  was an afterthought — a logo&apos;d koozie and a sleeve of
+                  &ldquo;I&apos;ve played in dozens of outings where the gift
+                  bag was an afterthought — a logo&apos;d koozie and a sleeve of
                   range balls. We started Mully because your guests deserve
                   better than that.&rdquo;
                 </blockquote>
@@ -461,8 +514,8 @@ export default function Home() {
 
             {/* Right: form */}
             <ScrollReveal delay={1}>
-              <div className="p-7 md:p-9 border border-border rounded-sm bg-surface-raised">
-                <h3 className="font-serif text-xl text-cream mb-5">
+              <div className="p-8 md:p-10 border border-border rounded-sm bg-surface-raised">
+                <h3 className="font-serif text-2xl text-cream mb-6">
                   Tell us about your event
                 </h3>
                 <ContactForm />

@@ -9,6 +9,7 @@ export function ContactForm() {
     email: "",
     eventType: "",
     guestCount: "",
+    budget: "",
     message: "",
   });
 
@@ -28,11 +29,11 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="text-center py-12 animate-fade-in-up">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-gold/30 mb-5">
+      <div className="text-center py-16 animate-fade-in-up">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/30 mb-6">
           <svg
-            width="28"
-            height="28"
+            width="30"
+            height="30"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -53,10 +54,10 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">
             Name *
           </label>
           <input
@@ -70,7 +71,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">
             Email *
           </label>
           <input
@@ -85,35 +86,34 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">
             Event Type *
           </label>
-          <select
-            name="eventType"
-            required
-            value={formData.eventType}
-            onChange={handleChange}
-            className="form-input appearance-none bg-[length:16px] bg-[right_12px_center] bg-no-repeat"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a8c7a' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
-            }}
-          >
-            <option value="" disabled>
-              Select type
-            </option>
-            <option value="corporate">Corporate Outing</option>
-            <option value="charity">Charity Tournament</option>
-            <option value="wedding">Wedding Golf Event</option>
-            <option value="bachelor">Bachelor / Bachelorette</option>
-            <option value="club">Club Championship</option>
-            <option value="member-guest">Member-Guest</option>
-            <option value="other">Other</option>
-          </select>
+          <div className="select-wrapper">
+            <select
+              name="eventType"
+              required
+              value={formData.eventType}
+              onChange={handleChange}
+              className="form-input"
+            >
+              <option value="" disabled>
+                Select type
+              </option>
+              <option value="corporate">Corporate Outing</option>
+              <option value="charity">Charity Tournament</option>
+              <option value="wedding">Wedding Golf Event</option>
+              <option value="bachelor">Bachelor / Bachelorette</option>
+              <option value="club">Club Championship</option>
+              <option value="member-guest">Member-Guest</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
         </div>
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">
             Guest Count *
           </label>
           <input
@@ -130,7 +130,31 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2">
+        <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">
+          Budget *
+        </label>
+        <div className="select-wrapper">
+          <select
+            name="budget"
+            required
+            value={formData.budget}
+            onChange={handleChange}
+            className="form-input"
+          >
+            <option value="" disabled>
+              Select budget range
+            </option>
+            <option value="under-50">Under $50 per box</option>
+            <option value="50-85">$50 – $85 per box</option>
+            <option value="85-125">$85 – $125 per box</option>
+            <option value="125-plus">$125+ per box</option>
+            <option value="not-sure">Not sure yet</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">
           Anything else?{" "}
           <span className="normal-case tracking-normal text-muted/60">
             (optional)
@@ -146,8 +170,8 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="pt-1">
-        <button type="submit" className="btn-filled w-full sm:w-auto">
+      <div className="pt-2">
+        <button type="submit" className="btn-filled w-full sm:w-auto text-[13px] py-4 px-8">
           Get My Custom Options
         </button>
         <p className="text-muted/60 text-[12px] mt-3">
