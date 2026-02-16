@@ -14,7 +14,7 @@ const IMG = {
   grid2:
     "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_40_21_PM.png?v=1771257707",
   grid3:
-    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_01_46_56_PM.png?v=1771257707",
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_01_51_41_PM.png?v=1771258943",
   grid4:
     "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_14_47_PM.png?v=1771257707",
   unboxing:
