@@ -6,7 +6,7 @@ import { StickyBar } from "@/components/StickyBar";
 
 /* ── Shopify CDN images ── */
 const IMG = {
-  hero: "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_12_2026_08_53_22_AM.png?v=1771257707",
+  hero: "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_11_2026_11_59_56_AM.png?v=1771257707",
   boxContents:
     "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/2fccfbdb-2404-4526-ace9-9a0f1313d3b3.png?v=1771257707",
   grid1:
@@ -20,7 +20,7 @@ const IMG = {
   unboxing:
     "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_04_48_19_PM.png?v=1771257707",
   founder:
-    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_11_2026_11_59_56_AM.png?v=1771257707",
+    "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_12_2026_08_53_22_AM.png?v=1771257707",
   lifestyle1:
     "https://cdn.shopify.com/s/files/1/0561/0530/4256/files/ChatGPT_Image_Feb_10_2026_03_35_39_PM.png?v=1771257707",
   lifestyle2:
